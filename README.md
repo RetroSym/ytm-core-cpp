@@ -13,7 +13,7 @@ Unofficial hobby code for personal use. Not made or endorsed by the music servic
 | `ytm.*`, `ytm_masks.h` | Request builders and response parsers for the YouTube Music web API: search, home/explore feeds, albums, playlists, radio, player (streaming URL / HLS) and cookie auth header. Takes bytes in, gives structs out; you do the HTTPS. |
 | `hls.*` | HLS playlist parser for packed-AAC streams. |
 | `id3.*` | ID3 tag reader and stripper (HLS segments carry ID3 that breaks the Symbian decoder). |
-| `translit.*` | Romanises Indic scripts (Telugu, Tamil, Kannada, Malayalam, Bengali, Gujarati, Punjabi, Hindi) for fonts that lack glyphs. |
+| `translit.*` | Romanises Indic scripts (8 ISCII-ordered blocks, e.g. Telugu, Tamil, Kannada) for fonts that lack glyphs. |
 
 ## Tests
 
