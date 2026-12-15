@@ -10,6 +10,8 @@ mkdir -p "$OUT"
 core_for() {   # extra core sources per test
   case "$1" in
     ytm) echo "../core/json.cpp ../core/ytm.cpp" ;;
+    ytv) echo "../core/json.cpp ../core/ytm.cpp ../core/ytv.cpp" ;;
+    mp4) echo "../core/mp4.cpp ../core/json.cpp" ;;
     hls|id3) echo "../core/$1.cpp ../core/json.cpp" ;;   # json.cpp defines yt::Str::npos (own containers)
     *) echo "../core/$1.cpp" ;;
   esac
@@ -24,4 +26,6 @@ for t in test_*.cpp; do
   [ -s "$OUT/$m.log" ] && { echo "warnings in $m:"; cat "$OUT/$m.log"; }
   "$OUT/$m" || fail=1
 done
+# decode check of the MP4 joiner with ffmpeg (skipped when ffmpeg is missing)
+if [ -z "$1" ] || [ "$1" = mp4 ]; then sh ./mp4_check.sh || fail=1; fi
 exit $fail
