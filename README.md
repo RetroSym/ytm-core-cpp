@@ -41,3 +41,7 @@ Add `core/` to your include path, include the headers you need, and link the mat
 ## Credits
 
 Request shapes follow the desktop client [ytm-rs](https://github.com/grapedjuice/ytm-rs) (behaviour only, no code copied). MIT licensed, see `LICENSE`.
+
+## Credit
+
+If you build on this, a link back to this repository is appreciated.
