@@ -12,6 +12,7 @@ core_for() {   # extra core sources per test
     ytm) echo "../core/json.cpp ../core/ytm.cpp" ;;
     ytv) echo "../core/json.cpp ../core/ytm.cpp ../core/ytv.cpp" ;;
     mp4) echo "../core/mp4.cpp ../core/json.cpp" ;;
+    vmap) echo "../core/vmap.cpp ../core/json.cpp" ;;
     hls|id3) echo "../core/$1.cpp ../core/json.cpp" ;;   # json.cpp defines yt::Str::npos (own containers)
     *) echo "../core/$1.cpp" ;;
   esac

@@ -39,6 +39,39 @@ int main() {
     }
     CHECK(!ParseSearch("not json", items, cont));
 
+    // --- playlist continuation pages (both answer forms) + multi-id playlist add
+    {
+        Str rli = "{\"musicResponsiveListItemRenderer\":{\"flexColumns\":["
+            "{\"musicResponsiveListItemFlexColumnRenderer\":{\"text\":{\"runs\":[{\"text\":\"S2\","
+            "\"navigationEndpoint\":{\"watchEndpoint\":{\"videoId\":\"v2\"}}}]}}}],"
+            "\"playlistItemData\":{\"videoId\":\"v2\"}}}";
+        Str ci = "{\"continuationItemRenderer\":{\"continuationEndpoint\":{\"continuationCommand\":{\"token\":\"NEWTOK\"}}}}";
+        Vec<Item> mi; Str mc; bool nw = true;
+        CHECK(ParseBrowseMore("{\"continuationContents\":{\"musicPlaylistShelfContinuation\":{\"contents\":[" + rli +
+                              "],\"continuations\":[{\"nextContinuationData\":{\"continuation\":\"OLDTOK\"}}]}}}", mi, mc, nw));
+        CHECK(mi.size() == 1); CHECK_EQ(mc, "OLDTOK"); CHECK(!nw);
+        CHECK(ParseBrowseMore("{\"onResponseReceivedActions\":[{\"appendContinuationItemsAction\":{\"continuationItems\":[" +
+                              rli + "," + ci + "]}}]}", mi, mc, nw));
+        CHECK(mi.size() == 1); CHECK_EQ(mc, "NEWTOK"); CHECK(nw);
+        CHECK(ParseBrowseMore("{\"onResponseReceivedActions\":[{\"appendContinuationItemsAction\":{\"continuationItems\":[" +
+                              rli + "]}}]}", mi, mc, nw));
+        CHECK(mi.size() == 1); CHECK_EQ(mc, ""); CHECK(!nw);
+        Page pg;
+        CHECK(ParseBrowse("{\"contents\":{\"twoColumnBrowseResultsRenderer\":{\"secondaryContents\":{\"sectionListRenderer\":"
+                          "{\"contents\":[{\"musicPlaylistShelfRenderer\":{\"contents\":[" + rli + "," + ci + "]}}]}}}}}", pg));
+        CHECK(pg.shelves.size() == 1);
+        if (pg.shelves.size() == 1) { CHECK(pg.shelves[0].items.size() == 1); CHECK_EQ(pg.shelves[0].cont, "NEWTOK"); CHECK(pg.shelves[0].contNew); }
+        Session ss;
+        Request rq = BrowseMoreRequest(ss, "NEWTOK", true);
+        CHECK(rq.body.find("\"continuation\":\"NEWTOK\"") != Str::npos);
+        rq = BrowseMoreRequest(ss, "OLDTOK", false);
+        CHECK(rq.url.find("ctoken=OLDTOK") != Str::npos);
+        rq = PlaylistAddRequest(ss, "VLPL1", "a1,b2");
+        CHECK(rq.body.find("\"addedVideoId\":\"a1\"},{\"action\":\"ACTION_ADD_VIDEO\",\"addedVideoId\":\"b2\"") != Str::npos);
+        rq = PlaylistCreateRequest(ss, "T", "a1,b2");
+        CHECK(rq.body.find("\"videoIds\":[\"a1\",\"b2\"]") != Str::npos);
+    }
+
     // --- player parse
     PlayerInfo p;
     CHECK(ParsePlayer("{\"playabilityStatus\":{\"status\":\"OK\"},\"streamingData\":{\"adaptiveFormats\":["
@@ -107,6 +140,23 @@ int main() {
     CHECK_EQ(J(r.body).path("context.client.hl").str(), "en");
     r = SessionRequest();
     CHECK_EQ(r.headers.substr(0, 16), "Cookie: SOCS=CAI"); CHECK(r.body.empty());
+    CHECK_EQ(r.url, "https://music.youtube.com/");
+    CHECK_EQ(SessionRequest("GB").url, "https://music.youtube.com/?gl=GB");
+    // region: gl / hl from the session reach the browse and player requests
+    {
+        Session g = s; g.gl = "GB"; g.hl = "en-GB";
+        Request q = BrowseRequest(g, "FEmusic_home", "");
+        CHECK_EQ(J(q.body).path("context.client.gl").str(), "GB");
+        CHECK_EQ(J(q.body).path("context.client.hl").str(), "en-GB");
+        Client c; c.name = "IOS"; c.id = "5"; c.version = "1"; c.ua = "u";
+        q = PlayerRequest(g, c, "abc");
+        CHECK_EQ(J(q.body).path("context.client.gl").str(), "GB");
+        q = BrowseRequest(s, "FEmusic_home", "");
+        CHECK_EQ(J(q.body).path("context.client.gl").str(), "US");
+        CHECK_EQ(RegionFromDial(91) >= 0 ? yt::Str(RegionAt(RegionFromDial(91)).gl) : yt::Str("-"), "IN");
+        CHECK(RegionFromDial(99999) == -1);
+        CHECK(RegionCount() > 10);
+    }
     r = SuggestRequest(s, "ab");
     CHECK(Has(r.url, "music/get_search_suggestions"));
     CHECK_EQ(J(r.body).get("input").str(), "ab");
