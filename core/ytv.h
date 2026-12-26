@@ -103,7 +103,7 @@ struct VPlayer {
 Request VSessionRequest();                                    // GET www.youtube.com
 void ParseVSession(const Str& html, Str& visitor, Str& version);
 // filter: "" (all), "videos", "channels", "playlists", "today", "week", "short" (<4 min),
-// "long" (>20 min), "new" (sort by upload date)
+// "long" (>20 min), "new" (sort by upload date), "popular" (this week's videos, most watched first)
 Request VSearchRequest(const Session& s, const Str& query, const Str& filter = "");
 Request VMoreRequest(const Session& s, const char* endpoint, const Str& token);  // "search" | "browse" | "next"
 Request VSuggestRequest(const Str& text);                     // GET, JSONP answer

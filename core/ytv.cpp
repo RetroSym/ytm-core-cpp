@@ -228,6 +228,7 @@ static const char* SearchParams(const Str& f) {
     if (f == "short") return "EgIYAQ%3D%3D";
     if (f == "long") return "EgIYAg%3D%3D";
     if (f == "new") return "CAI%3D";
+    if (f == "popular") return "CAMSBAgDEAE%3D";     // videos of this week, most watched first (checked 2026-12-26)
     return 0;
 }
 

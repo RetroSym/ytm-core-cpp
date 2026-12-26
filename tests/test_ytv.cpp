@@ -38,6 +38,7 @@ static void TestRequests() {
     CHECK(!Has(r.headers, "Authorization"));
     CHECK(!Has(r.headers, "Cookie"));
     CHECK(!Has(VSearchRequest(s, "x").body, "params"));
+    CHECK(Has(VSearchRequest(s, "x", "popular").body, "\"params\":\"CAMSBAgDEAE%3D\""));
 
     r = VChannelVideosRequest(s, "UCSMOQeBJ2RAnuFungnQOxLg");
     CHECK_EQ(r.url, "https://www.youtube.com/youtubei/v1/browse?prettyPrint=false");
