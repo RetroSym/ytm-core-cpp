@@ -712,13 +712,22 @@ bool ParseVPlayer(const Str& body, VPlayer& out) {
 
 static bool UsableVideo(const VFormat& f) { return f.isAvc() && !f.muxed() && !f.url.empty() && f.height > 0; }
 
+// A usual setting means its 16:9 box: a wide film's 854x358 is its "480p", not a 360p one, and takes
+// more of the phone's graphics memory. Another height was picked from the video's own list: exact.
+static bool FitsBox(const VFormat& f, int maxHeight) {
+    if (f.height > maxHeight) return false;
+    bool usual = maxHeight == 144 || maxHeight == 240 || maxHeight == 360 || maxHeight == 480 ||
+                 maxHeight == 720 || maxHeight == 1080;
+    return !usual || f.width <= maxHeight * 16 / 9 + 16;
+}
+
 bool PickStreams(const VPlayer& p, int maxHeight, int maxFps, VFormat& video, VFormat& audio) {
     int best = -1, low = -1;
     for (size_t i = 0; i < p.formats.size(); i++) {
         const VFormat& f = p.formats[i];
         if (!UsableVideo(f)) continue;
         bool fpsOk = f.fps <= maxFps;
-        if (f.height <= maxHeight) {
+        if (FitsBox(f, maxHeight)) {
             if (best < 0) { best = (int)i; continue; }
             const VFormat& b = p.formats[best];
             bool bOk = b.fps <= maxFps;

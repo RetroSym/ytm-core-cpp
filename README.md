@@ -34,7 +34,7 @@ Both modes: 659 checks, 0 failed (hls 53, id3 60, json 48, lsearch 28, mp4 109, 
 
 ## Status
 
-Used by RetroYTM Native 0.2.45 and RetroTube 0.5.5, both **verified on a real Nokia 808** inside those apps (RetroYTM: search, feeds, streaming, local playback, finding a song's music video; RetroTube: feeds, search, playback and downloads, tested up to 0.5.5). The core itself is only unit-tested on a PC; the HTTPS side lives in [retrotls-s60](https://github.com/RetroSym/retrotls-s60). Not tested on other phones.
+Used by RetroYTM Native 0.2.45 and RetroTube 0.5.10, both **verified on a real Nokia 808** inside those apps (RetroYTM: search, feeds, streaming, local playback, finding a song's music video; RetroTube: feeds, search, playback and downloads, tested up to 0.5.10). The core itself is only unit-tested on a PC; the HTTPS side lives in [retrotls-s60](https://github.com/RetroSym/retrotls-s60). Not tested on other phones.
 
 ## Use
 

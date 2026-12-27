@@ -131,7 +131,7 @@ bool ParseVPlaylist(const Str& body, VPlaylist& out);
 bool ParseVPlayer(const Str& body, VPlayer& out);
 
 // ---- stream choice
-// Best H.264 video at or below maxHeight (fps <= maxFps preferred) plus AAC (140, else 139).
+// Best H.264 video at or below maxHeight (144..1080: also no wider than its 16:9 box; fps <= maxFps preferred) plus AAC (140, else 139).
 // false when there is no usable pair; then try the next client or HLS.
 bool PickStreams(const VPlayer& p, int maxHeight, int maxFps, VFormat& video, VFormat& audio);
 // distinct heights of usable H.264 video streams, ascending (for the quality picker)

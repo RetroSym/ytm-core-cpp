@@ -151,6 +151,16 @@ static void TestPlayer() {
     CHECK(q.size() == 5);
     if (q.size() == 5) CHECK(q[0] == 144 && q[1] == 360 && q[2] == 480 && q[3] == 720 && q[4] == 1080);
 
+    // a wide film: 360 means a 640x360 box; its own height, picked from the list, is exact
+    VPlayer wide;
+    CHECK(ParseVPlayer("{\"streamingData\":{\"adaptiveFormats\":["
+                       "{\"itag\":135,\"url\":\"u\",\"mimeType\":\"video/mp4; codecs=\\\"avc1.4d401e\\\"\",\"width\":854,\"height\":358,\"fps\":24},"
+                       "{\"itag\":134,\"url\":\"u\",\"mimeType\":\"video/mp4; codecs=\\\"avc1.4d401e\\\"\",\"width\":640,\"height\":268,\"fps\":24},"
+                       "{\"itag\":140,\"url\":\"u\",\"mimeType\":\"audio/mp4; codecs=\\\"mp4a.40.2\\\"\"}]}}", wide));
+    CHECK(PickStreams(wide, 360, 30, v, a) && v.itag == 134);
+    CHECK(PickStreams(wide, 480, 30, v, a) && v.itag == 135);
+    CHECK(PickStreams(wide, 358, 30, v, a) && v.itag == 135);
+
     VPlayer bad;
     CHECK(ParseVPlayer("{\"playabilityStatus\":{\"status\":\"LOGIN_REQUIRED\",\"reason\":\"Sign in\"}}", bad));
     CHECK_EQ(bad.status, "LOGIN_REQUIRED");
