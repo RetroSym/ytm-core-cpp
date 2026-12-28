@@ -26,7 +26,7 @@ sh tests/run.sh                          # std containers
 YT_FLAGS=-DYT_OWN_CONTAINERS sh tests/run.sh   # own containers (as on the phone)
 ```
 
-Both modes: 659 checks, 0 failed (hls 53, id3 60, json 48, lsearch 28, mp4 109, translit 18, vmap 28, ytm 228, ytv 87). `tests/mp4_check.sh` also joins small ffmpeg-made test files and checks that the frames match. Known failure: with ffmpeg 9.0.2 that script reports a difference in the last of 174 audio frames of the joined file (all video frames match), so `run.sh` ends with an error there. The cause has not been looked into; `mp4.*` itself is unchanged since 0.2.0. The tests use synthetic data only (the ytm and ytv tests parse hand-written JSON shaped like real responses; the cookie test uses a fake `SAPISID=abc`). Parser tests against captured responses live in the RetroTube repository.
+Both modes: 670 checks, 0 failed (hls 53, id3 60, json 48, lsearch 28, mp4 109, translit 18, vmap 28, ytm 235, ytv 91). `tests/mp4_check.sh` also joins small ffmpeg-made test files and checks that the frames match. Known failure: with ffmpeg 9.0.2 that script reports a difference in the last of 174 audio frames of the joined file (all video frames match), so `run.sh` ends with an error there. The cause has not been looked into; `mp4.*` itself is unchanged since 0.2.0. The tests use synthetic data only (the ytm and ytv tests parse hand-written JSON shaped like real responses; the cookie test uses a fake `SAPISID=abc`). Parser tests against captured responses live in the RetroTube repository.
 
 ## Tools (`tools/`)
 
